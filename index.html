@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense &amp; Goals Tracker — Offline-First Personal Finance</title>
+  <meta name="description" content="A lightweight, minimal mobile expense and savings goals tracker built with Flutter, Drift SQLite, and Supabase Cloud Auth.">
+  <link rel="icon" type="image/png" href="assets/app_logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#" class="brand" aria-label="Expense & Goals Tracker Home">
+        <img src="assets/app_logo.png" alt="Expense & Goals Tracker Logo" class="brand-logo" width="30" height="30">
+        <span class="brand-name">Expense &amp; Goals</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#features">Architecture</a>
+        <a href="#download">Download</a>
+        <a href="#releases">Changelog</a>
+        <a href="#source">Source</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <a href="https://github.com/khademul-menaliam/expence_calculate_mobile_app/tree/v2" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+          <span>GitHub <span class="mono-tag">v2</span></span>
+        </a>
+        <a href="#download" class="btn btn-primary btn-sm">Get APK</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero + Interactive Mobile Preview (fits above the fold) -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="hero-version-text">Latest release: v2.0.2</span>
+            <span class="divider">·</span>
+            <span>Android APK (&lt;10 MB)</span>
+          </div>
+
+          <h1>Track every expense.<br>Reach every goal.</h1>
+
+          <p class="hero-lead">
+            A lightweight, offline-first expense and savings goals tracker built with Flutter and Drift SQLite. Log daily spending in seconds, sync with Supabase Cloud Auth when online, or stay 100% private in Guest Mode.
+          </p>
+
+          <div class="hero-cta">
+            <a id="hero-download-btn" href="https://github.com/khademul-menaliam/expence_calculate_mobile_app/releases/download/v2.0.2/app-arm64-v8a-release.apk" class="btn btn-primary btn-lg">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>Download APK</span>
+              <span class="btn-meta" id="hero-apk-meta">arm64-v8a · 9.58 MB</span>
+            </a>
+
+            <a href="https://github.com/khademul-menaliam/expence_calculate_mobile_app/tree/v2" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">
+              <span>Inspect v2 Source</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"/>
+                <polyline points="7 7 17 7 17 17"/>
+              </svg>
+            </a>
+          </div>
+
+          <div class="hero-specs">
+            <div class="spec-item">
+              <span class="spec-label">Engine</span>
+              <span class="spec-value">Flutter + Drift SQLite</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Cloud Sync</span>
+              <span class="spec-value">Supabase + Offline Fallback</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Branch</span>
+              <span class="spec-value mono">refs/heads/v2</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exact 1:1 Interactive Mobile App Preview -->
+        <div class="hero-demo reveal" data-delay="100">
+          <div class="demo-header">
+            <span class="demo-hint">Interactive mobile preview — exact app UI</span>
+            <button type="button" id="demo-reset-btn" class="demo-reset" title="Reset preview data">Reset</button>
+          </div>
+
+          <div class="phone-frame" role="region" aria-label="Interactive Expense & Goals mobile app preview">
+            <div class="phone-notch" aria-hidden="true"></div>
+
+            <div class="phone-screen">
+              <!-- Exact AppBar matching ExpenseHomeScreen / GoalsHomeScreen / SettingsScreen -->
+              <div class="app-topbar">
+                <div class="app-topbar-title">
+                  <span id="phone-screen-title">Dashboard</span>
+                </div>
+                <div class="app-topbar-actions">
+                  <button type="button" id="demo-history-btn" class="appbar-icon-btn" title="Monthly History" aria-label="Monthly History">
+                    <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9"/>
+                      <polyline points="12 7 12 12 15 14"/>
+                    </svg>
+                  </button>
+                  <button type="button" id="demo-currency-chip" class="currency-chip" title="Tap to switch currency">
+                    <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M17 1l4 4-4 4"/>
+                      <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+                      <path d="M7 23l-4-4 4-4"/>
+                      <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+                    </svg>
+                    <span id="demo-currency-label">$ (USD)</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Screen Body -->
+              <div class="phone-body">
+                <!-- 1. Dashboard (ExpenseHomeScreen) -->
+                <div class="tab-panel active" id="tab-dashboard">
+                  <div class="summary-card">
+                    <div class="summary-kicker">MONTHLY SUMMARY</div>
+                    <div class="metrics-row">
+                      <div class="metric-col">
+                        <span class="metric-label">Total Income</span>
+                        <span class="metric-val income-text tabular" id="demo-income">$ 2,100.00</span>
+                      </div>
+                      <div class="metric-col">
+                        <span class="metric-label">Total Expense</span>
+                        <span class="metric-val expense-text tabular" id="demo-expense">$ 679.50</span>
+                      </div>
+                      <div class="metric-col">
+                        <span class="metric-label">Total Savings</span>
+                        <span class="metric-val income-text tabular" id="demo-savings">$ 1,420.50</span>
+                      </div>
+                    </div>
+
+                    <div class="summary-divider"></div>
+
+                    <div class="target-row">
+                      <span class="target-label">Target Expense Status</span>
+                      <span class="target-pct tabular" id="demo-usage-text">68% of $ 1,000.00</span>
+                    </div>
+                    <div class="progress-track">
+                      <div class="progress-fill" id="demo-usage-bar" style="width: 68%"></div>
+                    </div>
+                  </div>
+
+                  <!-- Breakdown Matrix (Today / This Week / This Month) -->
+                  <div class="breakdown-row">
+                    <div class="breakdown-cell">
+                      <span class="breakdown-label">Today</span>
+                      <span class="breakdown-val tabular" id="demo-today-total">$ 42.50</span>
+                    </div>
+                    <div class="breakdown-sep"></div>
+                    <div class="breakdown-cell">
+                      <span class="breakdown-label">This Week</span>
+                      <span class="breakdown-val tabular" id="demo-week-total">$ 184.50</span>
+                    </div>
+                    <div class="breakdown-sep"></div>
+                    <div class="breakdown-cell">
+                      <span class="breakdown-label">This Month</span>
+                      <span class="breakdown-val tabular" id="demo-month-total">$ 679.50</span>
+                    </div>
+                  </div>
+
+                  <!-- Category Breakdown Pills -->
+                  <div class="mini-section-title">CATEGORY BREAKDOWN</div>
+                  <div class="cat-pills" id="demo-cat-pills"></div>
+
+                  <!-- Recent Transactions + Date Filter Chips -->
+                  <div class="recent-head">
+                    <span class="mini-section-title">RECENT TRANSACTIONS</span>
+                    <span class="cal-pill">Calendar</span>
+                  </div>
+                  <div class="filter-strip" role="group" aria-label="Filter transactions by date">
+                    <button type="button" class="filter-chip active" data-filter="all">All</button>
+                    <button type="button" class="filter-chip" data-filter="today">Today</button>
+                    <button type="button" class="filter-chip" data-filter="yesterday">Yesterday</button>
+                  </div>
+
+                  <ul class="tx-list" id="demo-tx-list"></ul>
+                </div>
+
+                <!-- 2. Goals (GoalsHomeScreen) -->
+                <div class="tab-panel" id="tab-goals">
+                  <div class="goals-subtabs">
+                    <button type="button" class="goals-subtab active" data-goaltab="active">
+                      <span>Active</span>
+                      <span class="tab-count-badge" id="demo-active-count">2</span>
+                    </button>
+                    <button type="button" class="goals-subtab" data-goaltab="done">
+                      <span>Completed</span>
+                      <span class="tab-count-badge muted" id="demo-done-count">1</span>
+                    </button>
+                  </div>
+
+                  <div class="quick-goal-row">
+                    <input type="text" id="demo-quick-goal-input" class="quick-goal-input" placeholder="Add a new goal (e.g. Save for Laptop)..." aria-label="New goal name">
+                    <button type="button" id="demo-quick-goal-btn" class="quick-goal-add" aria-label="Add goal">+</button>
+                  </div>
+
+                  <div id="demo-goals-active"></div>
+                  <div id="demo-goals-done" hidden></div>
+                </div>
+
+                <!-- 3. Settings & Profile (SettingsScreen) -->
+                <div class="tab-panel" id="tab-settings">
+                  <div class="profile-card">
+                    <div class="profile-avatar" aria-hidden="true">
+                      <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+                      </svg>
+                    </div>
+                    <div class="profile-info">
+                      <div class="profile-name" id="demo-profile-name">Local User</div>
+                      <div class="profile-sub" id="demo-cloud-sub">Offline Storage Active</div>
+                    </div>
+                    <button type="button" id="demo-cloud-toggle" class="cloud-badge">
+                      <span class="cloud-dot"></span>
+                      <span id="demo-cloud-label">Online</span>
+                    </button>
+                  </div>
+
+                  <div class="settings-section-label">Financial Target Configurations</div>
+
+                  <button type="button" class="settings-tile settings-tile-btn" id="demo-settings-currency-row">
+                    <span class="settings-tile-icon" aria-hidden="true">⇄</span>
+                    <span class="settings-tile-left">
+                      <span class="settings-title">Currency</span>
+                      <span class="settings-sub" id="demo-settings-cur-val">US Dollar (USD) ($)</span>
+                    </span>
+                    <span class="settings-chevron">›</span>
+                  </button>
+
+                  <div class="settings-field">
+                    <label for="set-salary">Monthly Salary / Preset Income</label>
+                    <div class="settings-input-wrap">
+                      <span class="settings-prefix" data-cur-prefix>$</span>
+                      <input id="set-salary" type="number" value="2100">
+                    </div>
+                  </div>
+
+                  <div class="settings-field">
+                    <label for="set-daily">Daily Expense Target</label>
+                    <div class="settings-input-wrap">
+                      <span class="settings-prefix" data-cur-prefix>$</span>
+                      <input id="set-daily" type="number" value="50">
+                    </div>
+                  </div>
+
+                  <div class="settings-field">
+                    <label for="set-monthly">Monthly Expense Target</label>
+                    <div class="settings-input-wrap">
+                      <span class="settings-prefix" data-cur-prefix>$</span>
+                      <input id="set-monthly" type="number" value="1000">
+                    </div>
+                  </div>
+
+                  <div class="settings-field">
+                    <label for="set-savings">Monthly Savings Target</label>
+                    <div class="settings-input-wrap">
+                      <span class="settings-prefix" data-cur-prefix>$</span>
+                      <input id="set-savings" type="number" value="500">
+                    </div>
+                  </div>
+
+                  <button type="button" id="demo-save-settings-btn" class="settings-save-btn">SAVE SETTINGS</button>
+                  <button type="button" id="demo-logout-btn" class="settings-logout-btn">LOGOUT</button>
+                </div>
+              </div>
+
+              <!-- Quick Add Sheet + FAB (Dashboard) -->
+              <div class="quick-sheet" id="demo-quick-sheet" hidden>
+                <div class="quick-sheet-head">
+                  <span>Quick Add</span>
+                  <button type="button" id="demo-sheet-close" class="quick-sheet-close" aria-label="Close Quick Add">✕</button>
+                </div>
+                <div class="quick-sheet-grid">
+                  <button type="button" class="quick-chip" data-type="expense" data-title="Coffee" data-cat="Food" data-amount="4.50">− Coffee (4.50)</button>
+                  <button type="button" class="quick-chip" data-type="expense" data-title="Groceries" data-cat="Market" data-amount="24.00">− Groceries (24)</button>
+                  <button type="button" class="quick-chip" data-type="income" data-title="Freelance" data-cat="Income" data-amount="120.00">+ Income (120)</button>
+                </div>
+              </div>
+
+              <button type="button" id="demo-fab" class="app-fab" aria-label="Quick Add">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+                <span>Quick Add</span>
+              </button>
+
+              <!-- Bottom Navigation matching MainNavigationScreen -->
+              <div class="phone-bottom-nav" role="tablist" aria-label="App screen tabs">
+                <button type="button" class="nav-tab active" data-tab="dashboard" role="tab" aria-selected="true">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="2" y="5" width="20" height="14" rx="2"/>
+                    <line x1="2" y1="10" x2="22" y2="10"/>
+                  </svg>
+                  <span>Dashboard</span>
+                </button>
+                <button type="button" class="nav-tab" data-tab="goals" role="tab" aria-selected="false">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
+                    <line x1="4" y1="22" x2="4" y2="15"/>
+                  </svg>
+                  <span>Goals</span>
+                </button>
+                <button type="button" class="nav-tab" data-tab="settings" role="tab" aria-selected="false">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                  </svg>
+                  <span>Settings</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Architecture / Feature Strip -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Built for daily clarity</span>
+          <h2>Zero bloat. Everything stored locally first.</h2>
+          <p>Designed around a clean Material 3 palette with instant Drift SQLite persistence, optional Supabase sync, and a sub-10 MB APK footprint.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-wide reveal">
+            <div class="bento-meta">01 · Persistence</div>
+            <h3>Offline-first with Drift &amp; SQLite</h3>
+            <p>Every expense, income entry, and savings goal writes directly to an on-device SQLite database via Drift. No loading spinners, no white-screen freezes, and full Guest Mode support when you are off the grid.</p>
+            <div class="bento-tags">
+              <span>drift: ^2.16.0</span>
+              <span>sqlite3_flutter_libs</span>
+              <span>flutter_riverpod</span>
+            </div>
+          </article>
+
+          <article class="bento-card reveal" data-delay="80">
+            <div class="bento-meta">02 · Cloud &amp; Auth</div>
+            <h3>Supabase Cloud Auth + Fallback</h3>
+            <p>Sign in with an online account when connected, or fall back seamlessly to offline Guest Mode with a live cloud status badge in Settings.</p>
+          </article>
+
+          <article class="bento-card reveal" data-delay="120">
+            <div class="bento-meta">03 · Savings</div>
+            <h3>Visual Goals &amp; Reminders</h3>
+            <p>Set personal targets, track percentage progress, and stay consistent with local notifications and built-in release update checking.</p>
+          </article>
+
+          <article class="bento-card bento-wide reveal" data-delay="160">
+            <div class="bento-meta">04 · Footprint</div>
+            <h3>Split ABIs under 10 MB</h3>
+            <p>Releases are compiled per-architecture (<code>arm64-v8a</code>, <code>armeabi-v7a</code>, <code>x86_64</code>) so you only download the native binaries your Android device actually needs.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download" class="section section-tinted">
+      <div class="container">
+        <div class="download-shell reveal">
+          <div class="download-left">
+            <span class="eyebrow">Android Release</span>
+            <h2 id="dl-title">Download v2.0.2</h2>
+            <p id="dl-subtitle">Select your device architecture below. Most Android 10+ phones use <strong>arm64-v8a</strong>.</p>
+
+            <div class="abi-selector" role="radiogroup" aria-label="Android CPU Architecture">
+              <button type="button" class="abi-pill active" data-abi="arm64-v8a" aria-checked="true" role="radio">
+                <span class="abi-name">arm64-v8a</span>
+                <span class="abi-desc">Android 10+ (64-bit)</span>
+              </button>
+              <button type="button" class="abi-pill" data-abi="armeabi-v7a" aria-checked="false" role="radio">
+                <span class="abi-name">armeabi-v7a</span>
+                <span class="abi-desc">Android 5–9 (32-bit)</span>
+              </button>
+              <button type="button" class="abi-pill" data-abi="x86_64" aria-checked="false" role="radio">
+                <span class="abi-name">x86_64</span>
+                <span class="abi-desc">Emulators &amp; x86</span>
+              </button>
+            </div>
+
+            <div class="abi-helper">
+              <button type="button" id="abi-help-toggle" class="text-link" aria-expanded="false">
+                Not sure which APK to pick?
+              </button>
+              <div id="abi-help-box" class="abi-help-box" hidden>
+                <ul class="abi-guide-list">
+                  <li><strong>Android 10 – 15 (Most phones):</strong> Choose <code>arm64-v8a</code> for the fastest 64-bit performance.</li>
+                  <li><strong>Android 5.0 – 9 (32-bit devices):</strong> Choose <code>armeabi-v7a</code> for 32-bit ARM compatibility.</li>
+                  <li><strong>Emulators / x86 Tablets:</strong> Choose <code>x86_64</code>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="download-right">
+            <div class="dl-card">
+              <div class="dl-card-row">
+                <span class="dl-label">File</span>
+                <span class="dl-val mono" id="dl-filename">app-arm64-v8a-release.apk</span>
+              </div>
+              <div class="dl-card-row">
+                <span class="dl-label">Version</span>
+                <span class="dl-val mono" id="dl-version">v2.0.2</span>
+              </div>
+              <div class="dl-card-row">
+                <span class="dl-label">Size</span>
+                <span class="dl-val mono" id="dl-size">9.58 MB</span>
+              </div>
+              <div class="dl-card-row">
+                <span class="dl-label">Min Android</span>
+                <span class="dl-val mono">Android 5.0 (API 21)+</span>
+              </div>
+
+              <a id="dl-primary-btn" href="https://github.com/khademul-menaliam/expence_calculate_mobile_app/releases/download/v2.0.2/app-arm64-v8a-release.apk" class="btn btn-primary btn-block">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                <span id="dl-btn-label">Download arm64-v8a APK</span>
+              </a>
+
+              <a id="dl-release-link" href="https://github.com/khademul-menaliam/expence_calculate_mobile_app/releases/tag/v2.0.2" target="_blank" rel="noopener noreferrer" class="dl-all-link">
+                View release on GitHub →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Release Changelog -->
+    <section id="releases" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Release History</span>
+          <h2>What changed in v2</h2>
+          <p>Pulled directly from GitHub Releases so you can inspect every iteration before installing.</p>
+        </div>
+
+        <div class="changelog-shell reveal">
+          <div class="release-tabs" id="release-tabs" role="tablist" aria-label="Release versions">
+            <!-- Populated by app.js -->
+          </div>
+          <div class="release-detail" id="release-detail">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Developer / GitHub Clone Section -->
+    <section id="source" class="section section-tinted">
+      <div class="container">
+        <div class="source-card reveal">
+          <div class="source-copy">
+            <span class="eyebrow">Open Source · Branch v2</span>
+            <h2>Build it yourself from source</h2>
+            <p>The entire Flutter codebase—including Drift schemas, Riverpod providers, and Supabase auth services—is available on the <code>v2</code> branch.</p>
+            <div class="source-links">
+              <a href="https://github.com/khademul-menaliam/expence_calculate_mobile_app/tree/v2" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                Browse v2 Repository
+              </a>
+              <a href="https://github.com/khademul-menaliam/expence_calculate_mobile_app/releases" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+                All GitHub Releases
+              </a>
+            </div>
+          </div>
+
+          <div class="clone-box">
+            <div class="clone-box-head">
+              <span>Terminal · Clone v2 branch</span>
+              <button type="button" id="copy-clone-btn" class="copy-btn">
+                <span id="copy-clone-label">Copy</span>
+              </button>
+            </div>
+            <pre><code id="clone-command">git clone --branch v2 --single-branch https://github.com/khademul-menaliam/expence_calculate_mobile_app.git</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <img src="assets/app_logo.png" alt="" width="22" height="22">
+        <span>Expense &amp; Goals Tracker</span>
+        <span class="footer-copy">© 2026 Khademul Islam. All rights reserved.</span>
+      </div>
+      <div class="footer-right">
+        <a href="https://khademulislam.netlify.app/" target="_blank" rel="noopener noreferrer" class="connect-link">Connect with me</a>
+        <span>·</span>
+        <a href="https://github.com/khademul-menaliam/expence_calculate_mobile_app/tree/v2" target="_blank" rel="noopener noreferrer">GitHub (v2)</a>
+        <span>·</span>
+        <a href="https://github.com/khademul-menaliam/expence_calculate_mobile_app/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <span>·</span>
+        <a href="https://github.com/khademul-menaliam/expence_calculate_mobile_app/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

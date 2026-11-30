@@ -1,0 +1,9 @@
+# Keep the cloned mobile app repo separate from the website repo
+app/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+
